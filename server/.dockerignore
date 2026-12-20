@@ -1,0 +1,17 @@
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.gitattributes
+*.log
+docs
+tests
+api.http
+README.md
+.vscode
+.idea
+.DS_Store
