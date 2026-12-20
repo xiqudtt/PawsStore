@@ -1,0 +1,76 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/InterVariableFont.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --dark1: #111827;
+  --dark2: #1F2937;
+  --dark3: #374151;
+  --dark4: #4B5563;
+
+  --light1: #FFFFFF;
+  --light2: #FFF7ED;
+  --light3: #EFF6FF;
+  --light4: #E5E7EB;
+  --light5: #D1D5DB;
+  --light6: #9CA3AF;
+  --light7: #6B7280;
+
+  --orange: #F97316;
+  --orange-dark: #EA580C;
+  --orange-light: #FFEDD5;
+  --yellow: #FACC15;
+  --pink: #EC4899;
+  --gradient: linear-gradient(to right, var(--orange) 0%, var(--pink) 100%);
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter';
+  background-color: #F9FAFB;
+  color: var(--dark2);
+}
+
+img {
+  display: block;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.main {
+  flex-grow: 1;
+}
+
+@media (min-width: 640px) {
+  .container { padding: 0 24px; }
+}
+
+@media (min-width: 1024px) {
+  .container { padding: 0 32px; }
+}

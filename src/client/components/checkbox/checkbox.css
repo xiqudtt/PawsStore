@@ -1,0 +1,23 @@
+.catalog__filter-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.catalog__filter-input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 1px solid var(--light5);
+    border-radius: 4px;
+    accent-color: var(--orange);
+    cursor: pointer;
+}
+
+.catalog__filter-text {
+    font-size: 14px;
+    line-height: 20px;
+    color: #374151;
+    user-select: none;
+}
