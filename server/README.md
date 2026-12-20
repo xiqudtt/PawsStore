@@ -72,9 +72,6 @@ server/
 │   ├── types/                        # типы JWT и расширения Fastify
 │   ├── utils/                        # ошибки, деньги (центы), ключи кэша, сериализация
 ├── tests/                            # unit-тесты (Vitest): деньги, ключи кэша, сериализация, env
-├── docs/
-│   ├── DEPLOYMENT.md                 # Деплой: Supabase, Upstash Redis, Koyeb, GitHub Pages
-│   └── GIT_FLOW.md                   # Пошаговый план коммитов по Git Flow
 ├── api.http                          # Примеры HTTP-запросов для VS Code REST Client / JetBrains
 ├── .env.example                      # Шаблон окружения (коммитится)
 ├── Dockerfile                        # multi-stage: deps → build → runtime (USER node)
@@ -119,7 +116,6 @@ curl http://localhost:3000/health
 
 > Внутри compose сервис `app` всегда слушает порт `3000`, а `DATABASE_URL` и `REDIS_URL` переопределяются на имена сервисов `postgres` и `redis`. Порт публикации задаётся переменной `PORT` из `.env` (`${PORT:-3000}:3000`).
 
-> Этот `docker-compose.yml` поднимает **только бэкенд** для разработки API. Для всего проекта (фронтенд + API + PostgreSQL + Redis) используйте `docker compose up -d --build` из корня репозитория. Для Koyeb используется корневой `Dockerfile.koyeb` (см. [KOYEB.md](../KOYEB.md)).
 
 ## Локальный запуск
 
@@ -228,7 +224,7 @@ Seed идемпотентен: повторный запуск не создаё
 | Метод | Путь | Доступ | Успех | Назначение |
 | --- | --- | --- | --- | --- |
 | `GET` | `/` | публичный | `302` | Редирект на `/docs` |
-| `GET` | `/health` (и `/api/health`) | публичный | `200` / `503` | Проверка БД и Redis (healthcheck Koyeb) |
+| `GET` | `/health` (и `/api/health`) | публичный | `200` / `503` | Проверка БД и Redis (healthcheck Render) |
 | `POST` | `/api/auth/register` | публичный | `201` | Регистрация покупателя (`customer`) |
 | `POST` | `/api/auth/login` | публичный | `200` | Вход, выдача JWT |
 | `GET` | `/api/auth/me` | JWT | `200` | Текущий пользователь |
@@ -495,7 +491,6 @@ curl -s -X POST http://localhost:3000/api/upload \
 CHECK-ограничения миграции `20261220120000_init` дублируют бизнес-правила на уровне БД:
 `price >= 0`, `rating BETWEEN 0 AND 5`, `stock_quantity >= 0`, `cardinality(images) >= 3`, `quantity > 0`, `discount_percentage BETWEEN 1 AND 100`.
 
-Миграции применяются командой `npm run prisma:deploy` (локально) или автоматически entrypoint'ом контейнера при старте. Для облачной Supabase используйте строку подключения Session pooler / direct с `?sslmode=require` (см. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
 ## Тесты и проверки
 
@@ -520,14 +515,11 @@ API_URL=http://localhost:3000 npm run test:smoke
 
 ## Деплой
 
-Пошаговая инструкция — в [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md):
 
 - **PostgreSQL** — Supabase (Postgres 15+);
 - **Redis** — Upstash Redis (`rediss://...`);
-- **API** — Koyeb (сборка из `server/Dockerfile`, рабочая директория `server`, health check `GET /health`, порт `3000`);
+- **API** — Render (сервис из репозитория, health check GET /health);
 - **Изображения** — Supabase Storage, публичный bucket `product-images`;
 - **Фронтенд** — GitHub Pages: <https://xiqudtt.github.io/PawsStore/> (Origin добавлен в `CORS_ORIGIN`).
 
-## Git Flow
 
-Пошаговый план ветвления и коммитов (Conventional Commits, `main` / `dev` / `feature/*`) — в [docs/GIT_FLOW.md](docs/GIT_FLOW.md).
