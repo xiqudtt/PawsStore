@@ -114,7 +114,7 @@ export function loadConfig(raw: NodeJS.ProcessEnv = process.env): AppConfig {
     JWT_EXPIRES_IN: readString(raw, 'JWT_EXPIRES_IN') ?? '7d',
     BCRYPT_ROUNDS: intVar(raw, 'BCRYPT_ROUNDS', 10, { min: 4, max: 15 }),
     CORS_ORIGIN: readString(raw, 'CORS_ORIGIN') ?? '*',
-    CACHE_TTL_SECONDS: intVar(raw, 'CACHE_TTL_SECONDS', 90, { min: 60, max: 120 }),
+    CACHE_TTL_SECONDS: intVar(raw, 'CACHE_TTL_SECONDS', 60, { min: 60, max: 120 }),
     ...(supabaseUrl && supabaseKey ? { SUPABASE_URL: supabaseUrl, SUPABASE_KEY: supabaseKey } : {}),
     SUPABASE_STORAGE_BUCKET: readString(raw, 'SUPABASE_STORAGE_BUCKET') ?? 'product-images',
     MAX_UPLOAD_MB: intVar(raw, 'MAX_UPLOAD_MB', 5, { min: 1, max: 20 }),

@@ -29,7 +29,7 @@
 
 - **Аутентификация и RBAC**: регистрация и вход по email/паролю, пароли хранятся как bcrypt-хеши, доступ по JWT (`Authorization: Bearer <token>`), роли `customer` и `admin`.
 - **Каталог товаров**: пагинация (`page`, `limit`), поиск без учёта регистра по `title` **или** `description` на уровне БД (`ILIKE` через Prisma `contains` + `mode: 'insensitive'`), фильтры `min_price`, `max_price`, `min_rating`, сортировка `sort_by=price|title` и `order=asc|desc`.
-- **Кэширование в Redis**: ответы каталога и карточек товара кэшируются на `CACHE_TTL_SECONDS` (60–120 с), ключи `products:...`, заголовок `X-Cache: HIT|MISS`. Любая мутация товара (create/update/delete) инвалидирует все ключи `products:*`. При недоступности Redis API продолжает работать (деградированный режим).
+- **Кэширование в Redis**: ответы каталога и карточек товара кэшируются на `CACHE_TTL_SECONDS` (по умолчанию 60 с, допустимо 60–120 с), ключи `products:...`, заголовок `X-Cache: HIT|MISS`. Любая мутация товара (create/update/delete) инвалидирует все ключи `products:*`. При недоступности Redis API продолжает работать (деградированный режим).
 - **Корзина на сервере**: одна корзина на пользователя, добавление/изменение/удаление позиций, проверка остатков (`stock_quantity`), каскадное удаление позиций при удалении товара (`ON DELETE CASCADE`), промокоды (только активные, `discount_percentage`).
 - **Администрирование товаров**: создание, частичное обновление и удаление товаров только для роли `admin`. У товара минимум 3 изображения (проверяется и схемой API, и CHECK-ограничением БД).
 - **Загрузка изображений** (опционально): `POST /api/upload` в публичный bucket Supabase Storage, только `admin`.
@@ -170,7 +170,7 @@ npm start                       # node dist/src/server.js
 | `POSTGRES_PASSWORD` | для compose | `paws` | Пароль PostgreSQL |
 | `POSTGRES_DB` | для compose | `paws_store` | Имя БД |
 | `REDIS_URL` | нет | `redis://localhost:6379` | `redis://...`, `rediss://...` (Upstash) или `redis+unix://...` |
-| `CACHE_TTL_SECONDS` | нет | `90` | TTL кэша каталога, целое 60–120 (60–120 с) |
+| `CACHE_TTL_SECONDS` | нет | `60` | TTL кэша каталога, целое 60–120 (60–120 с) |
 | `JWT_SECRET` | **да** | — | Секрет подписи JWT, минимум 32 символа |
 | `JWT_EXPIRES_IN` | нет | `7d` | Срок жизни токена (`30m`, `12h`, `7d`, …) |
 | `BCRYPT_ROUNDS` | нет | `10` | Стоимость bcrypt, 4–15 |
@@ -473,7 +473,7 @@ curl -s -X POST http://localhost:3000/api/upload \
   ```
 
 - **Ключ карточки**: `products:item:<id>`.
-- **TTL**: `CACHE_TTL_SECONDS` (по умолчанию 90 с; допустимо только 60–120).
+- **TTL**: `CACHE_TTL_SECONDS` (по умолчанию 60 с; допустимо только 60–120).
 - **Инвалидация**: `POST /api/products`, `PATCH /api/products/:id` и `DELETE /api/products/:id` после успешной записи в БД выполняют `SCAN` по `products:*` и удаляют найденные ключи (чанками, без блокирующего `KEYS`). Кэш корзины не используется — корзина всегда читается из БД.
 - **Деградация**: если Redis недоступен, запросы каталога выполняются напрямую к PostgreSQL и возвращают `X-Cache: MISS`; ошибки Redis логируются, но не ломают API. `GET /health` в этом случае отвечает `200` со `status: "degraded"`.
 - Заголовок `X-Cache` доступен фронтенду по CORS (`exposedHeaders`).
