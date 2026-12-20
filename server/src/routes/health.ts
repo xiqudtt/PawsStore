@@ -10,7 +10,7 @@ const healthRouteSchema = {
   description:
     'Проверяет подключение к PostgreSQL (SELECT 1) и Redis (PING). ' +
     '200 — БД доступна (статус ok, либо degraded, если Redis недоступен и кэш работает в деградированном режиме). ' +
-    '503 — БД недоступна. Используется как health check на Koyeb.',
+    '503 — БД недоступна. Используется как health check на Render.',
   response: {
     200: {
       type: 'object',

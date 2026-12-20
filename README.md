@@ -28,20 +28,17 @@ docker compose exec backend node dist/prisma/seed.js
 
 По умолчанию frontend открывается на порту `80` (можно изменить через `FRONTEND_PORT` в `.env`).
 
-## Деплой на Koyeb (Docker)
+## Деплой на Render (GitHub)
 
-Для Koyeb подготовлен отдельный `Dockerfile.koyeb`: он собирает фронтенд и бэкенд в один образ, а PostgreSQL/Redis подключает через переменные окружения.
-
-Подробная инструкция: [KOYEB.md](KOYEB.md).
+Для Render используйте корневой репозиторий: Render собирает фронтенд и backend из корня, PostgreSQL/Redis подключаются через переменные окружения.
 
 Кратко:
 
 1. Создайте managed PostgreSQL и Redis, скопируйте connection strings.
-2. В Koyeb выберите **GitHub → Dockerfile**, укажите `Dockerfile.koyeb`, порт `80`.
-3. Задайте `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `CORS_ORIGIN={{ KOYEB_PUBLIC_DOMAIN }}`, `SEED_ON_START=true`.
-4. Проверьте `/health`, `/api/products`, `/docs`.
+2. В Render выберите New Web Service -> GitHub, укажите репозиторий xiqudtt/PawsStore.
+3. Задайте DATABASE_URL, REDIS_URL, JWT_SECRET, SEED_ON_START=true.
+4. Проверьте /health, /api/products, /docs.
 
-## Демо-аккаунты
 
 - Администратор: `admin@pawsstore.dev` / `Admin123!`
 - Покупатель: `customer@pawsstore.dev` / `Customer123!`
@@ -104,6 +101,4 @@ docker compose logs -f frontend
 ## Документация backend
 
 - [server/README.md](server/README.md)
-- [server/docs/DEPLOYMENT.md](server/docs/DEPLOYMENT.md)
-- [server/docs/GIT_FLOW.md](server/docs/GIT_FLOW.md)
 - [server/api.http](server/api.http)
