@@ -28,17 +28,19 @@ docker compose exec backend node dist/prisma/seed.js
 
 По умолчанию frontend открывается на порту `80` (можно изменить через `FRONTEND_PORT` в `.env`).
 
-## Деплой на Render (GitHub)
+## Деплой на Render (Docker)
 
-Для Render используйте корневой репозиторий: Render собирает фронтенд и backend из корня, PostgreSQL/Redis подключаются через переменные окружения.
+Для Render подготовлен корневой `Dockerfile`: он собирает фронтенд и бэкенд в один образ, nginx отдаёт SPA и проксирует `/api`, `/health`, `/docs` на Fastify. PostgreSQL и Redis подключаются через переменные окружения.
 
 Кратко:
 
-1. Создайте managed PostgreSQL и Redis, скопируйте connection strings.
-2. В Render выберите New Web Service -> GitHub, укажите репозиторий xiqudtt/PawsStore.
-3. Задайте DATABASE_URL, REDIS_URL, JWT_SECRET, SEED_ON_START=true.
-4. Проверьте /health, /api/products, /docs.
+1. Создайте managed PostgreSQL и Redis (Supabase/Upstash или Render), скопируйте connection strings.
+2. В Render: **New + → Web Service → GitHub** → выберите репозиторий `xiqudtt/PawsStore`.
+3. Настройки: Environment = **Docker**, Dockerfile Path = `./Dockerfile`, Branch = `main`.
+4. Переменные окружения: `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET` (длинная случайная строка), `SEED_ON_START=true`. `PORT` не задавайте (Render задаёт сам).
+5. После деплоя проверьте `/health`, `/api/products`, `/docs` и главную страницу.
 
+## Демо-аккаунты
 
 - Администратор: `admin@pawsstore.dev` / `Admin123!`
 - Покупатель: `customer@pawsstore.dev` / `Customer123!`
