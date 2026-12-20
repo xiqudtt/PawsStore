@@ -1,0 +1,207 @@
+.catalog__cards-item {
+    overflow: hidden;
+    border: 1px solid var(--light4);
+    border-radius: 14px;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.catalog__cards-item:hover {
+    border-color: #FDBA74;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.catalog__cards-top {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: #F3F4F6;
+}
+
+.catalog__cards-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.catalog__cards-item:hover .catalog__cards-img {
+    transform: scale(1.1);
+}
+
+.catalog__cards-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.catalog__cards-item:hover .catalog__cards-overlay {
+    opacity: 1;
+}
+
+.catalog__cards-hover {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 16px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    z-index: 2;
+}
+
+.catalog__cards-item:hover .catalog__cards-hover {
+    transform: translateY(0);
+}
+
+.catalog__cards-hover-inner {
+    padding: 16px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.catalog__cards-hover-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    color: #111827;
+}
+
+.catalog__cards-hover-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.catalog__cards-hover-stars,
+.catalog__rating-icons {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.catalog__cards-hover-star,
+.catalog__rating-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--yellow);
+    flex-shrink: 0;
+}
+
+.catalog__cards-item .half-star-clip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.catalog__cards-hover-rating-count,
+.catalog__rating-count {
+    margin-left: 4px;
+    font-size: 12px;
+    color: #4B5563;
+}
+
+.catalog__cards-hover-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.catalog__cards-hover-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--orange);
+}
+
+.catalog__cards-hover-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--orange);
+    color: #FFFFFF;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.catalog__cards-hover-btn:hover {
+    background-color: var(--orange-dark);
+    transform: scale(1.1);
+}
+
+.catalog__cards-hover-btn-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.catalog__cards-price {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: var(--orange);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.catalog__cards-item:hover .catalog__cards-price {
+    opacity: 0;
+}
+
+.catalog__cards-bottom {
+    padding: 16px;
+    transition: opacity 0.3s ease;
+}
+
+.catalog__cards-item:hover .catalog__cards-bottom {
+    opacity: 0.5;
+}
+
+.catalog__cards-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    min-height: 40px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: #111827;
+}
+
+.catalog__rating {
+    display: flex;
+    align-items: center;
+}
+
+@media (hover: none) {
+    .catalog__cards-overlay { opacity: 1; }
+    .catalog__cards-hover { transform: translateY(0); }
+    .catalog__cards-price { display: none; }
+}

@@ -1,0 +1,18 @@
+.catalog__inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 32px 0 64px;
+}
+
+.catalog__content {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 1023px) {
+    .catalog__inner {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
