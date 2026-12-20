@@ -13,6 +13,7 @@ const Catalog = ({ cards }) => {
 
     const [toggleFilter, setToggleFilter] = useState(false);
     const [sortType, setSortType] = useState("name(a-z)");
+    const [search, setSearch] = useState("");
 
     const filteredAndSortedProds = useMemo(() => {
         let result = [...cards];
@@ -29,6 +30,14 @@ const Catalog = ({ cards }) => {
             item.price >= minPrice && item.price <= maxPrice
         );
 
+        const query = (search || '').trim().toLowerCase();
+        if (query) {
+            result = result.filter(item =>
+                (item.title || '').toLowerCase().includes(query) ||
+                (item.description || '').toLowerCase().includes(query)
+            );
+        }
+
         if (sortType === "name(a-z)") {
             result.sort((a, b) => a.title.localeCompare(b.title));
         } else if (sortType === "name(z-a)") {
@@ -40,7 +49,7 @@ const Catalog = ({ cards }) => {
         }
 
         return result;
-    }, [cards, filters, sortType]);
+    }, [cards, filters, sortType, search]);
 
     return (
         <section className="catalog" id="catalog">
@@ -51,6 +60,8 @@ const Catalog = ({ cards }) => {
                         setFilters={setFilters}
                         toggleFilter={toggleFilter}
                         setToggleFilter={setToggleFilter}
+                        search={search}
+                        setSearch={setSearch}
                     />
                     <div className="catalog__content">
                         <Sorting
