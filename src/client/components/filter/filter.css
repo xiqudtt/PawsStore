@@ -55,16 +55,24 @@
 @media (max-width: 1023px) {
     .catalog__filter {
         position: static;
-        display: none;
+        display: block;
         width: 100%;
         margin-bottom: 4px;
     }
 
-    .catalog__filter.catalog__filter--active {
-        display: block;
+    .catalog__filter-top {
+        display: none;
     }
 
-    .catalog__filter-icon {
+    .catalog__filter-options {
+        display: none;
+    }
+
+    .catalog__filter.catalog__filter--active .catalog__filter-top {
+        display: flex;
+    }
+
+    .catalog__filter.catalog__filter--active .catalog__filter-options {
         display: block;
     }
 }
