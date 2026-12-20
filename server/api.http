@@ -1,0 +1,285 @@
+### PawsStore API
+
+@baseUrl = http://localhost:3000
+@adminToken = PASTE_ADMIN_JWT_HERE
+@customerToken = PASTE_CUSTOMER_JWT_HERE
+@productId = 11111111-1111-4111-8111-000000000001
+@cartItemId = PASTE_CART_ITEM_ID_HERE
+
+### Root
+
+GET {{baseUrl}}/
+
+### Health
+
+GET {{baseUrl}}/health
+
+### Register
+
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "new-user@example.com",
+  "password": "Password123!"
+}
+
+### Login admin
+
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@pawsstore.dev",
+  "password": "Admin123!"
+}
+
+### Login customer
+
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "customer@pawsstore.dev",
+  "password": "Customer123!"
+}
+
+### Current user
+
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{customerToken}}
+
+### Register duplicate email (409)
+
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "customer@pawsstore.dev",
+  "password": "Customer123!"
+}
+
+### Register invalid payload (400)
+
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "not-an-email",
+  "password": "123"
+}
+
+### Products default page
+
+GET {{baseUrl}}/api/products
+
+### Products filters
+
+GET {{baseUrl}}/api/products?page=1&limit=12&search=bed&min_price=10&max_price=100&min_rating=4&sort_by=price&order=desc
+
+### Products search
+
+GET {{baseUrl}}/api/products?search=CARRIER
+
+### Products second page
+
+GET {{baseUrl}}/api/products?page=2&limit=12&sort_by=title&order=asc
+
+### Products cache hit
+
+GET {{baseUrl}}/api/products?page=1&limit=12&sort_by=title&order=asc
+
+### Product by id
+
+GET {{baseUrl}}/api/products/{{productId}}
+
+### Products invalid price range (400)
+
+GET {{baseUrl}}/api/products?min_price=100&max_price=10
+
+### Product not found (404)
+
+GET {{baseUrl}}/api/products/00000000-0000-4000-8000-000000000000
+
+### Create product (admin)
+
+POST {{baseUrl}}/api/products
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Reflective Night-Walk Collar",
+  "description": "Adjustable nylon collar with reflective stitching and a quick-release buckle.",
+  "price": 14.99,
+  "rating": 4.4,
+  "images": [
+    "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80"
+  ],
+  "stock_quantity": 30
+}
+
+### Update product (admin)
+
+PATCH {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "price": 59.99,
+  "stock_quantity": 18
+}
+
+### Delete product (admin)
+
+DELETE {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{adminToken}}
+
+### Create product as customer (403)
+
+POST {{baseUrl}}/api/products
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "title": "Forbidden product",
+  "description": "Should not be created",
+  "price": 1,
+  "images": ["https://example.com/a.jpg", "https://example.com/b.jpg", "https://example.com/c.jpg"],
+  "stock_quantity": 1
+}
+
+### Create product without token (401)
+
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "title": "Unauthorized product",
+  "description": "Should not be created",
+  "price": 1,
+  "images": ["https://example.com/a.jpg", "https://example.com/b.jpg", "https://example.com/c.jpg"],
+  "stock_quantity": 1
+}
+
+### Create product with one image (400)
+
+POST {{baseUrl}}/api/products
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Too few images",
+  "description": "Product must have at least 3 images",
+  "price": 10,
+  "images": ["https://example.com/a.jpg"],
+  "stock_quantity": 5
+}
+
+### Get cart
+
+GET {{baseUrl}}/api/cart
+Authorization: Bearer {{customerToken}}
+
+### Add cart item
+
+POST {{baseUrl}}/api/cart/items
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "productId": "{{productId}}",
+  "quantity": 2
+}
+
+### Update cart item
+
+PATCH {{baseUrl}}/api/cart/items/{{cartItemId}}
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+### Delete cart item
+
+DELETE {{baseUrl}}/api/cart/items/{{cartItemId}}
+Authorization: Bearer {{customerToken}}
+
+### Apply promo code
+
+POST {{baseUrl}}/api/cart/apply-promo
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "code": "save10"
+}
+
+### Apply invalid promo code (400)
+
+POST {{baseUrl}}/api/cart/apply-promo
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "code": "NOPE"
+}
+
+### Apply inactive promo code (400)
+
+POST {{baseUrl}}/api/cart/apply-promo
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "code": "OLD10"
+}
+
+### Remove promo code
+
+DELETE {{baseUrl}}/api/cart/promo
+Authorization: Bearer {{customerToken}}
+
+### Add quantity above stock (409)
+
+POST {{baseUrl}}/api/cart/items
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "productId": "{{productId}}",
+  "quantity": 999
+}
+
+### Get cart without token (401)
+
+GET {{baseUrl}}/api/cart
+
+### Upload image (admin)
+
+POST {{baseUrl}}/api/upload
+Authorization: Bearer {{adminToken}}
+Content-Type: multipart/form-data; boundary=----PawsStoreBoundary
+
+------PawsStoreBoundary
+Content-Disposition: form-data; name="file"; filename="pet.jpg"
+Content-Type: image/jpeg
+
+< ./path/to/your/image.jpg
+------PawsStoreBoundary--
+
+### Upload image as customer (403)
+
+POST {{baseUrl}}/api/upload
+Authorization: Bearer {{customerToken}}
+Content-Type: multipart/form-data; boundary=----PawsStoreBoundary
+
+------PawsStoreBoundary
+Content-Disposition: form-data; name="file"; filename="pet.jpg"
+Content-Type: image/jpeg
+
+< ./path/to/your/image.jpg
+------PawsStoreBoundary--
